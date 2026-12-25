@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pbx-prompt-converter"
+version = "2027.1.0"
+description = "Zero-dependency Python CLI and library for anti-aliased PBX audio conversion (8 kHz PCM/G.711 u-law/A-law WAV, Asterisk .ulaw/.alaw/.sln16), 24-system upload specs, and 2027 observed holiday dialplans."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "AIreceptionists.cc (O-mega Enterprise, Inc.)", email = "hello@aireceptionists.cc" }
+]
+keywords = [
+  "pbx", "voip", "asterisk", "freepbx", "3cx", "twilio", "ringcentral",
+  "g711", "ulaw", "mulaw", "alaw", "ivr", "telephony", "msp", "audio-converter"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Telecommunications Industry",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Telephony",
+  "Topic :: Multimedia :: Sound/Audio :: Conversion",
+]
+
+[project.urls]
+Homepage = "https://aireceptionists.cc/msp-phone-recordings"
+Repository = "https://github.com/founden-bot/pbx-prompt-converter"
+Documentation = "https://aireceptionists.cc/phone-audio-converter"
+"Free 2027 Holiday Audio" = "https://aireceptionists.cc/holiday-phone-greetings"
+"MSP & Multi-Location Packs" = "https://aireceptionists.cc/msp-phone-recordings"
+
+[project.scripts]
+pbx-convert = "pbx_prompt_converter.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pbx_prompt_converter"]
