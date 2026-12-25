@@ -125,9 +125,26 @@ const file = encode(level(samples, 44100), 44100, "wav-8khz-ulaw"); // samples: 
 
 `npm test` checks the G.711 tables, the filter and every header.
 
+
+## Python CLI (zero dependencies, Python 3.9 to 3.13+)
+
+For VoIP automation scripts, MSP rollouts, Twilio Assets, FreePBX, and Asterisk servers (no `audioop` required):
+
+```sh
+pip install "git+https://github.com/founden-bot/pbx-prompt-converter.git#subdirectory=python"
+
+# Batch-convert a client folder for 3CX or export all 7 PBX formats
+pbx-convert convert ./client-prompts/ --system 3cx --out ./dist/
+pbx-convert convert ./client-prompts/ --all-formats --out ./dist-all/
+
+# Look up 24 verified phone-system upload paths or generate 2027 Asterisk/iCal holiday rules
+pbx-convert systems nextiva
+pbx-convert holidays --country us --open 1,2,3,4,5 --format asterisk
+```
+
 ## With your business's name in them
 
-The recordings here name no business, so any office can use them. For a menu, an after-hours greeting, your own closed days and a hold message in one voice, there is a [maker on our site](https://aireceptionists.cc/phone-system-recordings): writing and hearing them is free, the files cost $49 once, or $249 for ten offices.
+The recordings here name no business, so any office can use them. For a menu, an after-hours greeting, your own closed days and a hold message in one voice, there is a [maker on our site](https://aireceptionists.cc/phone-system-recordings): writing and hearing them is free, the files cost $49 once for one office, or [$249 for ten client offices or locations](https://aireceptionists.cc/msp-phone-recordings) (built for IT/MSP firms, VoIP/PBX resellers, and multi-location clinics or law offices, with separate shareable client pages and 12 months of edits).
 
 ## Licence
 
