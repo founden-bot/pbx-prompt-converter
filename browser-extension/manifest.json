@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "PBX Audio Converter & 24-System Format Guide",
+  "short_name": "PBX Audio Converter",
+  "version": "1.0.0",
+  "description": "Convert MP3/WAV/M4A audio offline to 8 kHz PCM, G.711 u-law/A-law WAV, 16 kHz WAV & Asterisk .ulaw/.alaw/.sln16 with 24-system PBX upload guide.",
+  "homepage_url": "https://aireceptionists.cc/phone-audio-converter",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open PBX Audio Converter",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "pbx-prompt-converter@aireceptionists.cc",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}
