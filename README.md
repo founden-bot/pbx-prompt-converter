@@ -75,6 +75,12 @@ On a working day it comes straight back. Set `CLOSED_TEST_DAY=2027-07-05` first 
 
 `closed-2027-us.ics`, `closed-2027-uk.ics` and `closed-2027-de.ics` hold the days most small offices close, moved to the working day they are kept on.
 
+In FreePBX the Calendar module follows them: add a **Remote iCal Calendar** with the address below, then a Time Condition in calendar mode that sends a match to your holiday announcement. Check it on one day before you rely on it.
+
+```
+https://raw.githubusercontent.com/founden-bot/pbx-prompt-converter/main/holidays-2027/closed-2027-us.ics
+```
+
 ## Which file each phone system takes
 
 Read on each company's own help pages on 25 December 2026.
