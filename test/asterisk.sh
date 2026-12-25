@@ -31,9 +31,12 @@ exten => uk-holiday,1,Set(CLOSED_TEST_DAY=2027-12-28)
  same => n,Verbose(1,uk-holiday came back)
 CONF
 printf '[general]\nformat=wav\n[default]\n100 => 1234,Office\n' | sudo tee /etc/asterisk/voicemail.conf >/dev/null
+printf '\nnoload => app_voicemail_imap.so\nnoload => app_voicemail_odbc.so\nload => app_voicemail.so\n' | sudo tee -a /etc/asterisk/modules.conf >/dev/null
 log=$(mktemp)
 sudo asterisk -cvvvvv -n >"$log" 2>&1 </dev/null &
 for _ in $(seq 60); do sudo asterisk -rx "core waitfullybooted" >/dev/null 2>&1 && break; sleep 1; done
+sudo asterisk -rx "module load app_voicemail.so" || true
+sudo asterisk -rx "module show like voicemail" || true
 sudo asterisk -rx "dialplan show closed-2027-us" | grep -q "GotoIf" || { cat "$log"; echo "the US dialplan did not load"; exit 1; }
 for call in us-holiday us-workday us-off us-today uk-holiday; do sudo asterisk -rx "channel originate Local/$call@test/n application Wait 6"; done
 sleep 9
