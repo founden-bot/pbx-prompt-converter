@@ -11,7 +11,7 @@ Phone trunks carry 8,000 samples/second (4 kHz Nyquist). Naive downsampling drop
 ## Install
 
 ```bash
-pip install pbx-prompt-converter
+pip install "git+https://github.com/founden-bot/pbx-prompt-converter.git#subdirectory=python"
 ```
 
 ## CLI Quick Start
