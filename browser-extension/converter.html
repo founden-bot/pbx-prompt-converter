@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PBX Audio Converter &amp; 24-System Format Guide | AIreceptionists.cc</title>
+  <link rel="stylesheet" href="converter.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="https://aireceptionists.cc/?utm_source=browser-extension&utm_medium=addon" target="_blank" rel="noopener noreferrer">
+        <img src="icons/icon-48.png" alt="AIreceptionists.cc">
+        <span>PBX Audio Converter</span>
+      </a>
+      <span class="badge">100% Offline in Your Browser</span>
+    </div>
+  </header>
+
+  <main>
+    <h1>Convert audio for your phone system</h1>
+    <p class="lede">Turn any MP3, WAV, M4A, OGG, or FLAC recording into PBX-ready audio: 8 kHz 16-bit WAV, G.711 &micro;-law / A-law WAV, 16 kHz WAV, and raw Asterisk <code>.ulaw</code>, <code>.alaw</code>, and <code>.sln16</code>. Anti-aliased filtering removes phone-line hiss (-103 dB at 5 kHz). Nothing is uploaded.</p>
+
+    <div class="card">
+      <label id="drop">
+        <strong>Choose audio files, or drop them here</strong>
+        <span>MP3, WAV, M4A, OGG, FLAC (batch folder conversion into one ZIP)</span>
+        <input id="pick" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" multiple>
+      </label>
+
+      <ul id="files" class="list" aria-label="Selected audio files"></ul>
+
+      <h2>Output formats</h2>
+      <ul id="kinds" class="list"></ul>
+
+      <div class="row">
+        <label><input id="even" type="checkbox" checked>Even loudness and trim leading silence to 0.25 s</label>
+      </div>
+
+      <div class="row">
+        <button id="save" class="primary" type="button" disabled>Save converted file</button>
+        <span id="say" class="status" role="status"></span>
+      </div>
+    </div>
+
+    <h2>Which format does your phone system take?</h2>
+    <p class="lede">24 business phone systems, verified on each vendor's own help pages. Click "Select format" beside your system to pick the matching output above.</p>
+    <input id="sys-search" class="search-input" type="search" placeholder="Filter by phone system (e.g. RingCentral, 3CX, FreePBX, Asterisk, Nextiva)...">
+    <ul id="systems" class="list"></ul>
+
+    <h2>Need 2027 holiday or custom business recordings?</h2>
+    <div class="links-grid">
+      <a class="link-card" href="https://aireceptionists.cc/holiday-phone-greetings?utm_source=browser-extension&utm_medium=addon" target="_blank" rel="noopener noreferrer">
+        <strong>54 Free 2027 Holiday Greetings</strong>
+        <span>Ready-to-upload US &amp; UK holiday recordings (no business name) in MP3, 8 kHz WAV, &micro;-law, and .ulaw.</span>
+      </a>
+      <a class="link-card" href="https://aireceptionists.cc/phone-system-recordings?utm_source=browser-extension&utm_medium=addon" target="_blank" rel="noopener noreferrer">
+        <strong>Complete 2027 Business Phone Pack</strong>
+        <span>Main IVR menu, after-hours, every 2027 holiday, and CC0 on-hold loop in one matching voice ($49 / 10 offices $249).</span>
+      </a>
+      <a class="link-card" href="https://aireceptionists.cc/on-hold-message-generator?utm_source=browser-extension&utm_medium=addon" target="_blank" rel="noopener noreferrer">
+        <strong>On-Hold Message Generator</strong>
+        <span>4 custom on-hold messages mixed with licence-free CC0 music ($29 once, no BMI/ASCAP/GEMA fees).</span>
+      </a>
+    </div>
+
+    <footer>
+      Open source (MIT): <a href="https://github.com/founden-bot/pbx-prompt-converter" target="_blank" rel="noopener noreferrer">github.com/founden-bot/pbx-prompt-converter</a> (includes CI-tested Asterisk 20 holiday dialplans &amp; iCal calendars). Maintained by <a href="https://aireceptionists.cc/?utm_source=browser-extension&utm_medium=addon" target="_blank" rel="noopener noreferrer">AIreceptionists.cc</a>. No audio or data ever leaves your computer.
+    </footer>
+  </main>
+
+  <script type="module" src="converter.js"></script>
+</body>
+</html>
