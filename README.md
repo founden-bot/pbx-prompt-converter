@@ -142,6 +142,16 @@ pbx-convert systems nextiva
 pbx-convert holidays --country us --open 1,2,3,4,5 --format asterisk
 ```
 
+## Asterisk, FreePBX, and Incredible PBX quick install (2027 holidays)
+
+Install the 2027 G.711 u-law holiday prompts (`/var/lib/asterisk/sounds/en/holidays-2027/`) and the CI-tested dialplan include (`/etc/asterisk/asterisk-us.conf` or `asterisk-uk.conf`) without modifying `extensions.conf` or `extensions_custom.conf`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/founden-bot/pbx-prompt-converter/main/holidays-2027/install-asterisk-holidays-2027.sh -o install-asterisk-holidays-2027.sh
+bash install-asterisk-holidays-2027.sh --dry-run
+sudo bash install-asterisk-holidays-2027.sh --voice us-woman   # or us-man, uk-woman
+```
+
 ## With your business's name in them
 
 The recordings here name no business, so any office can use them. For a menu, an after-hours greeting, your own closed days and a hold message in one voice, there is a [maker on our site](https://aireceptionists.cc/phone-system-recordings): writing and hearing them is free, the files cost $49 once for one office, or [$249 for ten client offices or locations](https://aireceptionists.cc/msp-phone-recordings) (built for IT/MSP firms, VoIP/PBX resellers, and multi-location clinics or law offices, with separate shareable client pages and 12 months of edits).
