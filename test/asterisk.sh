@@ -39,14 +39,14 @@ for call in us-holiday us-workday us-off us-today uk-holiday; do sudo asterisk -
 sleep 9
 sudo asterisk -rx "core stop now" || true
 sed -i 's/\x1b\[[0-9;]*m//g' "$log" # its colours stand between a word and its bracket
-said() { grep -aq -- "$1" "$log" || { grep -aE "closed-2027|came back|VoiceMail|WARNING|ERROR" "$log" | tail -60; echo "missing: $1"; exit 1; }; }
-never() { ! grep -aq -- "$1" "$log" || { echo "should not be there: $1"; exit 1; }; }
+said() { grep -aEq -- "$1" "$log" || { grep -aE "closed-2027|came back|VoiceMail|WARNING|ERROR" "$log" | tail -60; echo "missing: $1"; exit 1; }; }
+never() { ! grep -aEq -- "$1" "$log" || { echo "should not be there: $1"; exit 1; }; }
 said "Playing 'holidays-2027/closed-2027-07-05-independence-day"
 said "Playing 'holidays-2027/closed-2027-12-28-boxing-day"
 said "us-workday came back"
 said "us-off came back"
 never "us-holiday came back"
 never "uk-holiday came back"
-said "VoiceMail(.*100@default,s"
+said "VoiceMail.*100@default,s"
 [ "$(date +%Y)" != 2026 ] || said "us-today came back"
 echo "asterisk: both dialplans play the right day and let a working day through"
