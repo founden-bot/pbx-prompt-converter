@@ -1,0 +1,24 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --test
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq sox >/dev/null
+          node --input-type=module -e '
+          import { writeFileSync } from "node:fs";
+          import { encode, FORMATS } from "./pbx-audio.js";
+          const x = Float32Array.from({ length: 48000 }, (_, i) => 0.5 * Math.sin((2 * Math.PI * 440 * i) / 48000));
+          for (const [k, f] of Object.entries(FORMATS)) if (!f.raw) writeFileSync(k + ".wav", encode(x, 48000, k));'
+          for f in *.wav; do soxi "$f"; sox "$f" -n stat 2>&1 | grep -E "Rough *frequency: *4[34][0-9]"; done
+  asterisk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq asterisk >/dev/null
+      - run: bash test/asterisk.sh

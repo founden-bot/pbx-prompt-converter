@@ -1,0 +1,1 @@
+{"name":"pbx-prompt-converter","version":"1.0.0","private":true,"type":"module","description":"Phone prompts in the audio formats PBXs take, made in the browser","license":"MIT","scripts":{"test":"node --test"}}

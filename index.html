@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PBX prompt converter: MP3 to 8 kHz WAV, µ-law, A-law and Asterisk files</title>
+<meta name="description" content="Turn an MP3, WAV or phone memo into the audio files phone systems take: 8 kHz WAV, µ-law, A-law, 16 kHz WAV, .ulaw, .alaw and .sln16. Runs in your browser, free, nothing is uploaded.">
+<link rel="canonical" href="https://founden-bot.github.io/pbx-prompt-converter/">
+<style>
+:root{color-scheme:light;--ink:#17181c;--soft:#5b5f69;--line:#dfe1e6;--strong:#1c4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .5rem}
+h2{font-size:1.15rem;margin:2.5rem 0 .5rem}
+p{margin:.25rem 0 0;color:var(--soft)}
+a{color:var(--strong)}
+#drop{display:flex;flex-direction:column;align-items:center;gap:.25rem;margin:1.5rem 0 1rem;padding:2rem 1rem;border:1.5px dashed var(--line);border-radius:12px;text-align:center;cursor:pointer}
+#drop.over,#drop:hover,#drop:focus-within{border-color:var(--strong)}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+li{border-top:1px solid var(--line);padding:.7rem 1rem}
+li:first-child{border-top:0}
+#files li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+#files:empty{display:none}
+label.kind{display:block;cursor:pointer}
+label.kind small{display:block;color:var(--soft);padding-left:1.65rem;font-size:.875rem}
+input[type=checkbox]{accent-color:var(--strong);width:1rem;height:1rem;margin:0 .5rem 0 0;vertical-align:-.1rem}
+button{font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:.55rem 1rem;min-height:44px;cursor:pointer}
+button.main{background:var(--strong);border-color:var(--strong);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,a:focus-visible,#drop:focus-within{outline:3px solid #1c4ed855;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1rem}
+#say{min-height:1.6rem}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>PBX prompt converter</h1>
+<p>Turn a recording into the audio files phone systems take. It runs in your browser: nothing is uploaded.</p>
+<label id="drop"><strong>Choose recordings, or drop them here</strong><span>MP3, WAV, M4A, OGG, FLAC</span><input id="pick" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" multiple></label>
+<ul id="files" aria-label="Your recordings"></ul>
+<h2>Which files</h2>
+<ul id="kinds"></ul>
+<div class="row"><label><input id="even" type="checkbox" checked>Even the loudness and cut the silence around it</label></div>
+<div class="row"><button class="main" id="save" disabled>Save the files</button><span id="say" role="status"></span></div>
+<h2>Closed for the holidays?</h2>
+<p>There are <a href="https://github.com/founden-bot/pbx-prompt-converter/releases/latest">free holiday recordings for 2027</a> in all of these formats, with a dialplan for Asterisk and calendars of the closed days. For your own menu, greetings and closed days in one voice, there is a <a href="https://aireceptionists.cc/phone-system-recordings">maker on our site</a> that writes them and lets you hear them for free.</p>
+<footer>Open source, MIT: <a href="https://github.com/founden-bot/pbx-prompt-converter">code and which file each phone system takes</a>. Made by <a href="https://aireceptionists.cc">AIreceptionists.cc</a>.</footer>
+</main>
+<script type="module">
+import { encode, fileName, FORMATS, level, zip } from "./pbx-audio.js";
+const $ = (id) => document.getElementById(id);
+const files = [];
+for (const [id, f] of Object.entries(FORMATS)) {
+  const li = document.createElement("li");
+  li.innerHTML = `<label class="kind"><input type="checkbox" name="kind" value="${id}"><span></span><small></small></label>`;
+  li.querySelector("span").textContent = f.label;
+  li.querySelector("small").textContent = f.takes;
+  li.querySelector("input").checked = id === "wav-8khz-16bit";
+  $("kinds").append(li);
+}
+const kinds = () => [...document.querySelectorAll("[name=kind]:checked")].map((x) => x.value);
+const show = () => {
+  $("files").replaceChildren(...files.map((f, i) => {
+    const li = document.createElement("li");
+    const what = document.createElement("span");
+    what.textContent = `${f.name} (${f.seconds.toFixed(1)} s)`;
+    const off = document.createElement("button");
+    off.textContent = "Remove";
+    off.setAttribute("aria-label", `Remove ${f.name}`);
+    off.onclick = () => (files.splice(i, 1), show());
+    li.append(what, off);
+    return li;
+  }));
+  const n = files.length * kinds().length;
+  $("save").disabled = !n;
+  $("save").textContent = n > 1 ? `Save ${n} files as a ZIP` : "Save the file";
+};
+$("kinds").onchange = show;
+async function take(list) {
+  const no = [];
+  $("say").textContent = "Reading...";
+  for (const file of list) {
+    try {
+      const heard = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(await file.arrayBuffer());
+      const x = new Float32Array(heard.length);
+      for (let c = 0; c < heard.numberOfChannels; c++) heard.getChannelData(c).forEach((v, i) => (x[i] += v / heard.numberOfChannels));
+      let name = fileName(file.name);
+      for (let n = 2; files.some((f) => f.name === name); n++) name = `${fileName(file.name)}-${n}`;
+      files.push({ name, seconds: heard.duration, rate: heard.sampleRate, x });
+    } catch {
+      no.push(file.name);
+    }
+  }
+  $("say").textContent = no.length ? `Your browser cannot read ${no.join(", ")}.` : "";
+  $("pick").value = "";
+  show();
+}
+$("pick").onchange = (e) => take([...e.target.files]);
+const drop = $("drop");
+drop.ondragover = (e) => (e.preventDefault(), drop.classList.add("over"));
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = (e) => (e.preventDefault(), drop.classList.remove("over"), take([...e.dataTransfer.files]));
+$("save").onclick = async () => {
+  $("save").disabled = true;
+  $("say").textContent = "Making the files...";
+  await new Promise((r) => setTimeout(r, 30));
+  const made = [];
+  for (const f of files) {
+    const x = $("even").checked ? level(f.x, f.rate) : f.x;
+    for (const k of kinds()) made.push({ path: `${kinds().length > 1 ? `${k}/` : ""}${f.name}.${FORMATS[k].ending}`, bytes: encode(x, f.rate, k) });
+  }
+  const one = made.length === 1;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([one ? made[0].bytes : zip(made)], { type: one ? "audio/wav" : "application/zip" }));
+  a.download = one ? made[0].path : "phone-prompts.zip";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  $("say").textContent = "Saved.";
+  show();
+};
+show();
+</script>
+</body>
+</html>
