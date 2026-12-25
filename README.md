@@ -4,7 +4,7 @@ Phone systems are picky about audio. This turns any MP3, WAV, M4A or phone memo 
 
 **[Open the converter](https://founden-bot.github.io/pbx-prompt-converter/)**. It runs in your browser. Nothing is uploaded, and it is one page you can save and use offline.
 
-**[Install the Firefox extension](https://addons.mozilla.org/en-US/firefox/addon/pbx-audio-converter-24-system-/)**. Same offline converter plus a searchable 24-system PBX upload guide.
+**[Firefox extension source](https://github.com/founden-bot/pbx-prompt-converter/tree/main/browser-extension)** (MV3 add-on submitted to Mozilla Add-ons, awaiting review). Same offline converter plus a searchable 24-system PBX upload guide.
 
 **[Download the 2027 holiday recordings](https://github.com/founden-bot/pbx-prompt-converter/releases/latest)**. Already spoken, naming no business, for Asterisk, FreePBX, 3CX, RingCentral and others.
 
