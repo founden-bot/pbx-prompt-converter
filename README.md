@@ -161,3 +161,7 @@ The recordings here name no business, so any office can use them. For a menu, an
 The code is MIT. The recordings are free to use on any phone system, at work or at home, changed or not. Please don't sell them as recordings or train a voice on them. The voices are made by AI (ElevenLabs).
 
 Made and kept by [AIreceptionists.cc](https://aireceptionists.cc), a site that compares AI phone receptionists. Something wrong or missing? Open an issue.
+
+## Companion Free Embeddable Missed-Call ROI Calculator Widget
+
+Building sites or QBR pages for HVAC, dental, legal, or medspa clients? Embed our zero-cookie interactive Missed-Call Revenue-Loss & AI-Receptionist ROI Calculator (MIT license, 13 vertical presets, WordPress shortcode + React wrapper): [aireceptionists.cc/embed-calculator](https://aireceptionists.cc/embed-calculator) | [founden-bot/missed-call-roi-widget](https://github.com/founden-bot/missed-call-roi-widget).
